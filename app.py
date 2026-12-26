@@ -17,16 +17,16 @@ def check(url):
     try:
         r = requests.get(url, timeout=5)
     except requests.RequestException:
-        return "Caído"
+        return "Down"
     ms = round((time.perf_counter() - start) * 1000)
-    status = "Arriba" if r.status_code < 400 else f"Error {r.status_code}"
+    status = "Up" if r.status_code < 400 else f"Error {r.status_code}"
     return f"{status} ({ms} ms)"
 
 def monitor():
     while True:
         for url in SITES:
             now = time.strftime("%H:%M:%S")
-            results[url] = f"{check(url)} a las {now}"
+            results[url] = f"{check(url)} at {now}"
         time.sleep(60)
 
 threading.Thread(target=monitor, daemon=True).start()
@@ -38,5 +38,5 @@ def health():
 @app.route("/")
 def index():
     return "<br>".join(
-        f"{url}: {results.get(url, 'Revisando...')}" for url in SITES
+        f"{url}: {results.get(url, 'Checking...')}" for url in SITES
     )

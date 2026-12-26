@@ -8,13 +8,13 @@ def test_health():
     response = monitor.app.test_client().get("/health")
     assert response.json == {"status": "ok"}
 
-def test_sitio_arriba(monkeypatch):
+def test_site_up(monkeypatch):
     fake = lambda url, timeout: SimpleNamespace(status_code=200)
     monkeypatch.setattr(monitor.requests, "get", fake)
-    assert monitor.check("https://ejemplo.com").startswith("Arriba")
+    assert monitor.check("https://example.com").startswith("Up")
 
-def test_sitio_caido(monkeypatch):
+def test_site_down(monkeypatch):
     def fake(url, timeout):
         raise requests.ConnectionError()
     monkeypatch.setattr(monitor.requests, "get", fake)
-    assert monitor.check("https://ejemplo.com") == "Caído"
+    assert monitor.check("https://example.com") == "Down"
