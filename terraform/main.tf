@@ -5,6 +5,12 @@ terraform {
       version = "~> 6.0"
     }
   }
+    backend "s3" {
+    bucket       = "diegobast1-monitor-tfstate"
+    key          = "website-monitor/terraform.tfstate"
+    region       = "us-east-2"
+    use_lockfile = true
+  }
 }
 
 variable "region" {
